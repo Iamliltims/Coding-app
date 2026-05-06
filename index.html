@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Learn Coding Basics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial; margin:0; background:#0f172a; color:white; }
+    header { padding:20px; text-align:center; background:#1e293b; }
+    .container { padding:20px; }
+    .card {
+      background:#1e293b; padding:20px; margin:15px 0;
+      border-radius:10px;
+    }
+    button {
+      padding:10px 15px; margin-top:10px;
+      background:#38bdf8; border:none; border-radius:5px;
+      cursor:pointer;
+    }
+    textarea {
+      width:100%; height:120px; margin-top:10px;
+      background:black; color:#0f0;
+    }
+    iframe {
+      width:100%; height:120px; background:white;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Learn Coding Basics</h1>
+  <p id="progress">Lesson 1 of 3</p>
+</header>
+
+<div class="container" id="app"></div>
+
+<script>
+let lesson = 0;
+let score = 0;
+
+const lessons = [
+{
+title:"What is Coding?",
+content:"Coding is how we tell computers what to do.",
+quiz:{
+q:"What is coding?",
+a:["Talking to computers","Cooking","Drawing"],
+correct:0
+}
+},
+{
+title:"HTML Basics",
+content:"<h1>Hello</h1> creates a heading.",
+code:"<h1>Hello World</h1>",
+quiz:{
+q:"What does HTML do?",
+a:["Structure","Style","Sound"],
+correct:0
+}
+},
+{
+title:"JavaScript",
+content:"JavaScript adds interactivity.",
+code:"document.body.innerHTML='Hi';",
+quiz:{
+q:"What does JS do?",
+a:["Style","Logic","Nothing"],
+correct:1
+}
+}
+];
+
+function render(){
+let l = lessons[lesson];
+document.getElementById("progress").innerText =
+Lesson ${lesson+1} of ${lessons.length};
+
+let html = `
+<div class="card">
+<h2>${l.title}</h2>
+<p>${l.content}</p>
+`;
+
+if(l.code){
+html += `
+<textarea id="code">${l.code}</textarea>
+<button onclick="run()">Run Code</button>
+<iframe id="output"></iframe>
+`;
+}
+
+html += `
+<h3>${l.quiz.q}</h3>
+`;
+
+l.quiz.a.forEach((opt,i)=>{
+html += <button onclick="check(${i})">${opt}</button><br>;
+});
+
+html += </div>;
+
+document.getElementById("app").innerHTML = html;
+}
+
+function run(){
+let code = document.getElementById("code").value;
+document.getElementById("output").srcdoc = code;
+}
+
+function check(i){
+if(i === lessons[lesson].quiz.correct){
+score++;
+alert("Correct!");
+} else {
+alert("Wrong!");
+}
+
+lesson++;
+
+if(lesson < lessons.length){
+render();
+} else {
+document.getElementById("app").innerHTML =
+<h2>Finished! Score: ${score}</h2>;
+}
+}
+
+render();
+</script>
+
+</body>
+</html>
